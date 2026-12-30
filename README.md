@@ -1,36 +1,49 @@
 # LocalWorkflow 5
 
-Windows tools for indexing local projects, finding symbols and references, keeping diagnostics short, and optionally asking a local model for a draft. The command-line router is written in Python. A Rust library accelerates inventory and activity reporting, and a separate native executable provides the tray and file watcher.
+Search a local codebase, inspect a small part of a file and keep test output manageable. The Python CLI indexes source and routes requests. An optional Rust library accelerates file inventory and activity reporting.
 
-## Try it locally
+**Windows x64** · [Setup and troubleshooting](docs/setup.md) · [Measured performance](docs/benchmarks.md) · [MIT licence](LICENSE)
 
-Use a Windows x64 machine with Python 3.14. Run the commands from this directory. Choose a small code folder you trust outside this checkout.
+![Development overview showing example activity, lookup time and cache hits](docs/images/dashboard.png)
 
-```powershell
-py -3.14 -I -B flow.py --help
-py -3.14 -I -B flow.py brief C:\Projects\Example
-py -3.14 -I -B flow.py find C:\Projects\Example "search term"
-```
+*The dashboard uses synthetic projects and activity. Its illustrative estimates are separate from the benchmark results.*
 
-The example settings load automatically if no local settings exist. To customise them, copy `settings.example.json` to `settings.json`. Point `engine` and `model` at your own compatible local executable and model using absolute paths. Optional project aliases go in `profiles.json` as a mapping from a project name to an object containing a `path`. Only index folders you own or may inspect. Local state and user configuration are ignored by Git.
+## Try a project
 
-## Optional native components
+Use Python 3.14. Run from the repository root in PowerShell. Choose a small code folder you trust. This example creates a disposable Python project.
 
-Use a current stable Rust MSVC toolchain with Visual C++ build tools and the Windows SDK.
+~~~powershell
+$sample = Join-Path $env:TEMP ('workflow-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $sample | Out-Null
+Set-Content -LiteralPath (Join-Path $sample 'example.py') -Value 'def format_summary(): return "ready"'
+py -3.14 -I -B flow.py brief $sample
+py -3.14 -I -B flow.py find $sample format_summary
+py -3.14 -I -B flow.py changes $sample
+~~~
 
-```powershell
-cargo test --locked --manifest-path rust/Cargo.toml
-cargo build --locked --release --manifest-path rust/Cargo.toml
-Copy-Item -LiteralPath rust/target/release/lw5.dll -Destination activation/
-Copy-Item -LiteralPath rust/target/release/LocalWorkflowMonitor.exe -Destination activation/
-```
+Check the displayed project and revision first. Lookups and the example above require no model. Use `py -3.14 -I -B flow.py status` for an inventory of optional components. To generate a static overview, run `py -3.14 -I -B flow.py dashboard` and open the HTML file it reports.
 
-The Python CLI can use its fallback when the native DLL is missing. The tray and native watcher expect the full application layout under the Windows local application data folder. Building this checkout does not install a monitor or configure startup. In PowerShell set `$env:LW_V4_FALLBACK='1'` to exercise Python-only behaviour. The optional Desktop Commander performance display stays idle until `LW_COMMANDER_ENTRY` points to the absolute path of its local `@wonderwhy-er/desktop-commander/dist/index.js` entry point.
+## What to use when
 
-## Tests and optional dependencies
+| Need | Command family |
+| --- | --- |
+| Identify a project and inspect changes | `brief`, `changes` |
+| Find a file or inspect a small range | `find`, `read` |
+| Inspect code structure with optional adapters | `calls`, `structure`, `symbol`, `refs`, `outline`, `context` |
+| Select checks for a trusted project | `plan-tests`, `test` |
+| Keep non-sensitive command output compact | `run`, `compact`, `recall` |
+| Request a local draft with an installed model | `docs`, `review`, `repair` |
 
-Run `py -3.14 -B -m unittest discover` from the repository root. The full integration suite also needs locally provisioned tools. Output compaction expects Tokrim 1.27.0 with the digest in `trim.py`. The C# and structural tests use the external tools referenced in `lenses.py` and `v4source.py`. The PowerShell checks use Pester and ScriptAnalyzer. See `flow.py status` for dependency availability. Third-party binaries and model weights are excluded. The [Tokrim notice](Tokrim-LICENSE.txt) is retained.
+Use `flow.py COMMAND --help` for arguments. Review drafts and commands before applying them. A local model does not replace tests or review.
 
-## What stays on the machine
+## Native acceleration
 
-The catalog, run history, chat activity, diagnostics, optional command logs and local configuration can contain private text and paths. Keep them out of source control. The local dashboard and optional tray can read local session labels. Usage import defaults to off in this snapshot. Use the command runner only for non-sensitive output. Project-specific test harnesses, private build paths, aliases, hooks, live settings and install backups are omitted. The generic project checks and optional pinned Unity build path remain available. No project-wide public licence is granted by this private snapshot.
+The [inventory benchmark](docs/benchmarks.md) enumerated a generated 5,000-file tree in a median **54.2 ms** with the Rust library and **600.9 ms** with the Python fallback. The measurements include the Python bridge and record collection. Search ranking, indexing file contents and model inference are different operations.
+
+Go to [setup](docs/setup.md) to build the DLL, run the checks or use the standalone monitor.
+
+## Local data
+
+Keep `local/`, `settings.json` and `profiles.json` private. The index, terminal receipts, cached output and reports can contain paths, source fragments or identifiers. Reports can resolve chat labels from a local session index. Usage import defaults to off. Inspect generated reports before sharing them and keep sensitive commands out of the runner.
+
+This checkout contains no live project aliases, login tasks, model weights, chat history or integration binaries. [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Rust dependency inventory](docs/dependencies.md)

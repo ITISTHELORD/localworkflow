@@ -44,3 +44,11 @@ profiles.json
 reports/
 models/
 original/
+
+# Generated UI and timing runs
+*-samples.csv
+bench.marker
+compact.marker
+end.marker
+preview-errors.txt
+portable/

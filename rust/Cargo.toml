@@ -1,4 +1,5 @@
 [package]
+license = "MIT"
 name="localworkflow"
 version="5.0.0"
 edition="2021"
