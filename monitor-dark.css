@@ -1,0 +1,19 @@
+:root{color-scheme:dark;--base:#0d141e;--panel:#172331;--line:#2b3c4d;--primary:#eef4fb;--mute:#a9bccf;--accent:#5ce1c3}
+body{background:var(--base);color:var(--primary)}
+header{background:#121e2c;border-bottom:1px solid var(--line)}
+section,.card{background:var(--panel);border-color:var(--line)}
+p,small,summary,.muted,th,.bar span,footer,.eyebrow{color:var(--mute)}
+.mint,.pulse{background:#132f33;color:#cffaf2;border-color:#1d4848}
+button,select,input,textarea,code{background:#101b28!important;color:var(--primary)!important;border-color:#384b60!important}
+button.active,button:hover{background:#205454!important;color:#cffaf2!important;border-color:#48b7a3!important}
+button:disabled{opacity:.5}
+th,td,#bars{border-color:var(--line)}
+.track{background:#2c3d4d}.ink,.bar{background:#63a6dc}.bar.old{background:#425e78}.bar:last-child{background:var(--accent)}
+#status,.ok,.Used,.Running,#pplx summary{color:var(--accent)!important}
+.warn,.Review{color:#ffbd75}.Checked,a{color:#93caff}
+#chatpulse td:first-child{white-space:normal;overflow-wrap:anywhere;min-width:145px;max-width:330px}
+.pulse{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 12px;border-radius:12px;padding:18px;gap:14px}
+#chatpulse .est{color:var(--accent);line-height:1.55;font-weight:600}
+.pulse b{display:block;font-size:clamp(18px,2.4vw,27px);margin-top:5px}
+#chatpulse p{line-height:1.75}#chatpulse p:last-child{margin-bottom:0}
+@media(max-width:540px){.pulse{grid-template-columns:1fr}}

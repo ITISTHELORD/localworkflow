@@ -1,0 +1,9 @@
+{
+  "engine": "models/llama-cli.exe",
+  "model": "models/model.gguf",
+  "minimum_vram_mib": 8300,
+  "minimum_ram_mib": 8500,
+  "busy_gpu_percent": 35,
+  "cpu_threads": 4,
+  "codex_usage": false
+}

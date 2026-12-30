@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>LocalWorkflow • Project dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163342;background:#f2f5f5;font:15px/1.48 "Segoe UI",sans-serif}main,header>div{max-width:1210px;margin:auto;padding:0 32px}header{background:#102e3d;color:#eef6fa;margin-bottom:26px}header>div{min-height:68px;display:flex;align-items:center;gap:12px}header b{font-size:20px;letter-spacing:-.7px}header i{display:inline-block;background:linear-gradient(125deg,#75e5c4 48%,transparent 49%) 0 0/100% 48%,linear-gradient(125deg,transparent 51%,#85bcfa 52%) 0 100%/100% 68%;background-repeat:no-repeat;width:29px;height:29px}header span{margin-left:auto;color:#bad7df;font-size:13px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.55px;font-weight:700;color:#346270}
+h1,h2,p{margin:0}h1{font-size:32px;font-weight:650;letter-spacing:-1.25px}h2{font-size:18px;font-weight:650;letter-spacing:-.45px}p,small,summary{color:#516974;font-size:13px}section,.card{background:white;border:1px solid #dce5e6;border-radius:15px;padding:20px 22px;min-width:0}section{margin-top:15px}.row{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}.num{font-size:31px;font-weight:620;letter-spacing:-1px;margin:6px 0;line-height:1.25}.cards,.pair{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:17px}.pair{grid-template-columns:1.15fr 1fr;margin-top:0}.mint{background:#dbf4eb;border-color:#c3e9dc;color:#0c594c}
+select,button,input{font:inherit;font-size:13px;border:1px solid #ccdadc;padding:8px 12px;border-radius:8px;background:#fff;color:inherit}button{cursor:pointer}button.active{background:#123d4c;color:white;border-color:#123d4c}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2079a9}button:hover{border-color:#376778}.track{overflow:hidden;height:11px;background:#e6edef;border-radius:14px;margin:9px 0 13px}.ink{background:#1d6b87;height:100%;border-radius:8px}.pair section p{margin-top:5px}.muted{color:#54717c;font-variant-numeric:tabular-nums;font-size:13px}
+#bars{height:115px;display:flex;align-items:flex-end;gap:7px;margin:10px 0 3px;padding-bottom:21px;border-bottom:1px solid #e8edef}.bar{position:relative;flex:1;background:#216880;border-radius:4px 4px 0 0;min-width:4px}.bar.old{background:#9fbecd}.bar span{position:absolute;top:100%;left:0;right:0;font-size:10px;text-align:center;padding-top:4px;color:#52707b}.bar:last-child{background:#149774}
+.tabs{display:flex;gap:6px}.tbl{overflow:auto}table{width:100%;text-align:left;border-collapse:collapse;font-size:13px;margin-top:14px;min-width:600px}th,td{border-bottom:1px solid #e5eced;padding:10px 8px;white-space:nowrap}th{font-weight:600;color:#5a737f}td:last-child{white-space:normal;overflow-wrap:anywhere}tbody tr:last-child td{border-bottom:none}code{color:#1b6275;background:#f0f6f7;padding:2px 6px;border-radius:4px}td{font-variant-numeric:tabular-nums}summary{cursor:pointer;margin-top:9px}footer{margin:18px 0 32px;color:#57737d;font-size:12px}#detail{padding-top:7px;min-height:25px}#status{color:#10715a;font-size:13px}.sp{margin-top:16px}.ok{color:#0e705b}.warn{color:#965207}
+@media(max-width:940px){.cards{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}}@media(max-width:580px){main,header>div{padding:0 14px}.card,section{padding:14px}h1{font-size:26px}.num{font-size:24px}.row{gap:9px}.cards{gap:8px}header span{max-width:145px;font-size:11px}.eyebrow{letter-spacing:.6px}}
+</style></head>
+<body><header><div><i></i><b>LocalWorkflow 5</b><span id="stamp"></span></div></header>
+<main><div class="row"><h1>Development overview</h1><div class="row"><select id="project" aria-label="Project filter"><option value="">All projects</option></select><select id="period" aria-label="Time range"><option value="7">Last 7 days</option><option value="1">Last 24 hours</option><option value="0">All recorded jobs</option></select></div></div>
+<section id="pplx"><details><summary style="margin:0;color:#11596a;font-size:16px;font-weight:600">Perplexity Search &middot; Prepare a coding question</summary>
+<p style="margin:10px 0">Use a public example or synthetic data. This panel reads no project files. Review the prompt, copy it and paste into Search in the Windows app or on the web.</p>
+<label>Task <select id="ppTask"><option>Test Python</option><option>Debug an example</option><option>Check documentation</option></select></label>
+<label style="display:block;margin:10px 0">Question or minimal example<textarea id="ppInput" autocomplete="off" rows="3" placeholder="Example: Remove duplicates from a list while preserving order" style="width:100%;display:block;padding:10px;border:1px solid #aac3c9;border-radius:8px;font:inherit"></textarea></label>
+<label>Prompt preview<textarea id="ppView" readonly rows="5" style="display:block;width:100%;padding:10px;background:#f3f8f8;color:#163342;border:0;border-radius:8px"></textarea></label>
+<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px"><button type="button" class="active" id="ppCopy" disabled>Copy prompt</button><a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Open Search on the web</a><button type="button" id="ppClear">Clear</button><small id="ppMsg" role="status"></small></div>
+<p style="margin-top:10px">Check the activity log for execute_python. Verify suggestions locally before applying changes. Keep credentials, private paths and proprietary code out of the prompt.</p>
+</details></section>
+<script>
+(()=>{
+const el=id=>document.getElementById(id), input=el('ppInput'), mode=el('ppTask'), view=el('ppView'), copy=el('ppCopy'), msg=el('ppMsg');
+const prompts=['Write a minimal Python implementation and run it in the cloud sandbox with normal and edge cases. Show the code and actual output. If execution is unavailable, clearly say so.','Diagnose this minimal example. Give a small fix, a regression test and any assumptions. Distinguish tested results from predictions.','Check current official documentation. Cite primary sources, specify versions and provide a minimal working example.'];
+function update(){
+const q=input.value.trim();
+view.value=q?prompts[mode.selectedIndex]+' Do not access local devices or connected accounts.\n\n'+q:'';
+copy.disabled=!q;msg.textContent='';
+}
+input.oninput=mode.onchange=update;
+el('ppClear').onclick=()=>{input.value='';update();input.focus()};
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(view.value);msg.textContent='Copied. Paste into Search.'}catch{view.focus();view.select();msg.textContent='Press Ctrl+C to copy.'}};
+update();
+})();
+</script>
+<p id="scope"></p>
+<div class="cards">
+<div class="card mint"><div class="eyebrow">Estimated text avoided</div><div class="num" id="saved"></div><p id="reduction"></p></div>
+<div class="card"><div class="eyebrow">Local jobs</div><div class="num" id="jobs"></div><p id="routes"></p></div>
+<div class="card"><div class="eyebrow">Qwen activity</div><div class="num" id="local"></div><p id="inference"></p></div>
+<div class="card"><div class="eyebrow">Indexed files</div><div class="num" id="files"></div><p id="roots"></p></div>
+</div>
+<div class="pair">
+<section><div class="row"><h2>Recent workflow checks</h2><span id="runSummary"></span></div><div style="overflow:auto;max-height:300px"><table style="width:100%"><thead><tr><th>Time</th><th>Project</th><th>Check</th><th>Result</th><th>Time (ms)</th><th>Output</th><th>Source ID</th></tr></thead><tbody id="runList"></tbody></table></div><small>Latest 120 operations across projects. Output estimates use four bytes per token. Review flagged comparisons before accepting a new baseline.</small></section>
+<section><h2>Source lookups</h2><p id="lookupStats"></p><small>Successful lookups across all projects. The local cache keeps line numbers for unchanged sources.</small></section>
+<section><h2>Terminal output · Tokrim and LocalWorkflow</h2>
+<p id="trimStats"></p><small>All projects, all time. Counts run and compact output before any later recalls. Four UTF-8 bytes per estimated token. Codex usage is measured separately.</small></section>
+<section><h2>Compact response sizes</h2><p id="eligible"></p>
+<div class="sp row"><b>Whole source files</b><span id="full" class="muted"></span></div><div class="track"><div class="ink" id="rawbar"></div></div>
+<div class="row"><b>Compact responses</b><span id="sent" class="muted"></span></div><div class="track"><div class="ink" id="smallbar" style="background:#13a383"></div></div>
+<p id="estimate"></p><details><summary>How the estimate works</summary><p>For file excerpts, reviews, documentation and grouped logs, compare the response size with the whole input file. Divide the net byte difference by four for a rough token estimate. A normal Codex request may already use a short excerpt. Repeated lookups can count the same file more than once. This comparison cannot predict billing or changes in your allowance.</p></details></section>
+<section><div class="row"><h2>Codex usage on this PC</h2><span id="status"></span></div><p id="limit"></p><div class="row sp"><small id="metric"></small><select id="kind" aria-label="Usage metric"><option value="new">Uncached input</option><option value="output">Output tokens</option><option value="cache">Cached input</option></select></div>
+<div id="bars"></div><p id="detail"></p><details><summary>What these records cover</summary><p>These are observed local Codex token events across projects, including other tasks. The newest weekly percentage is an account snapshot. Usage may also include other devices and clients. Day counts show dates with observed records. The latest period includes today so far. Neither change establishes how much this workflow saved.</p></details></section>
+</div>
+<section><div class="row"><div class="tabs"><button class="active" id="history">Activity</button><button id="registry">Projects</button></div><input id="filter" type="search" placeholder="Filter rows" aria-label="Filter visible rows"></div><div class="tbl"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><div class="row"><p id="more"></p><button id="next">Show more</button></div></section>
+<footer>Local snapshot • Reopen the desktop shortcut for fresh data. The filters apply to local jobs and projects. Account usage always spans the full PC. Reports stay on this computer.</footer>
+</main><script type="application/json" id="payload">%%PAYLOAD%%</script>
+<script>
+const $=id=>document.getElementById(id),d=JSON.parse($('payload').textContent),set=(id,s)=>$(id).textContent=s,
+num=x=>new Intl.NumberFormat('en-IE').format(Math.round(x)),sz=x=>x>=1e6?(x/1e6).toFixed(2)+' MB':x>=1000?(x/1000).toFixed(1)+' kB':num(x)+' B',
+when=x=>new Date(x*1000).toLocaleString('en-IE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),sum=(a,k)=>a.reduce((s,j)=>s+(j[k]||0),0);
+set('stamp','Snapshot   /   '+when(d.generated));
+set('runSummary',d.runs4.length+' runs   /   '+d.runs4.filter(x=>x.hit).length+' cached');
+for(const r of d.runs4){const tr=document.createElement('tr');for(const value of [when(r.stamp),r.project,r.op+(r.hit?' · cached':''),r.rc?'Review ('+r.rc+')':'OK',num(r.ms),'~'+num(r.bytes/4)+' tokens',r.rev||'–']){const td=document.createElement('td');td.textContent=value;tr.appendChild(td)}$('runList').appendChild(tr)}
+const adapters={refs:'Serena references',symbol:'Serena symbols',outline:'Headroom outlines',context:'Context Mode'};
+set('lookupStats',Object.entries(adapters).map(([k,v])=>{const r=(d.sources||[]).find(x=>x.action===k);return v+'   '+(r ? num(r.runs)+' runs, '+num(r.hits)+' cached' : '0 runs')}).join('   /   '));
+set('trimStats',d.trim ? num(d.trim.runs)+' outputs   /   '+sz(d.trim.raw)+' to '+sz(d.trim.sent)+'   /   '+d.trim.cut+'% smaller   /   ~'+num((d.trim.raw-d.trim.sent)/4)+' tokens saved' : 'Savings data unavailable');
+for(const p of d.projects)$('project').add(new Option(p.name,p.name));
+let registry=false,max=10;
+function row(parent,items,header=false){const tr=document.createElement('tr');for(const x of items){const td=document.createElement(header?'th':'td');td.textContent=x;if(['ok','Ready'].includes(x))td.className='ok';if(['error','needs review','Offline'].includes(x))td.className='warn';tr.append(td)}$(parent).append(tr)}
+function paint(){
+ const selected=$('project').value,period=+$('period').value,projects=d.projects.filter(p=>!selected||p.name===selected),jobs=d.jobs.filter(j=>(!selected||j.project===selected)&&(!period||j.stamp>=d.generated-period*86400)),pairs=jobs.filter(j=>j.size>0&&j.state==='ok'),raw=sum(pairs,'size'),ret=sum(pairs,'sent'),delta=raw-ret;
+ set('scope',selected||'All registered projects');set('saved',raw?sz(Math.max(0,delta)):'—');set('reduction',raw?(delta>=0?(delta*100/raw).toFixed(1)+'% smaller than full files':'Responses exceeded file sizes'):'No eligible comparisons yet');
+ set('jobs',num(jobs.length));set('routes',sum(jobs,'cached')+' cached • '+jobs.filter(j=>j.state!=='ok').length+' flagged');
+ set('local',num(jobs.filter(j=>j.local_in>0).length)+' jobs');set('inference',num(sum(jobs,'local_in'))+' input tokens • '+num(sum(jobs,'local_out'))+' generation steps');
+ set('files',num(sum(projects,'count')));set('roots',projects.length+' projects • '+sz(sum(projects,'bytes'))+' of code');
+ set('eligible',pairs.length+' whole-file comparisons');set('full',sz(raw));set('sent',sz(ret));let high=Math.max(1,raw,ret);
+ $('rawbar').style.width=100*raw/high+'%';$('smallbar').style.width=100*ret/high+'%';
+ set('estimate',raw?'≈ '+num(Math.max(0,delta)/4)+' fewer input tokens versus sending all those files. Actual plan savings are unknown.':'Comparisons appear after a read, log summary or local review.');
+ $('history').classList.toggle('active',!registry);$('registry').classList.toggle('active',registry);
+ $('thead').replaceChildren();$('tbody').replaceChildren();
+ row('thead',registry?['Project','Profile','Files','Last index','Status','Source path']:['Time','Project','Route','Time spent','Returned','Result'],true);
+ let arr=registry?projects.map(p=>[p.name,p.version,num(p.count),p.updated?when(p.updated):'Pending',p.available?'Ready':'Offline',p.path]):jobs.map(j=>[when(j.stamp),j.project,j.action+(j.cached?' · cache':''),j.seconds.toFixed(2)+' s',sz(j.sent),j.state]);
+ arr=arr.filter(r=>r.join(' ').toLowerCase().includes($('filter').value.toLowerCase()));arr.slice(0,max).forEach(r=>row('tbody',r));$('next').hidden=arr.length<=max;
+ set('more',arr.length?'Showing '+Math.min(max,arr.length)+' of '+arr.length+(d.jobs.length>=2000?' • latest 2,000 jobs':''):'No matching rows');
+}
+function chart(){
+ const u=d.codex,w=u?.limit;set('status',w&&w.resets>d.generated?(100-w.used).toFixed(0)+'% left at snapshot':'');
+ set('limit',w?'Weekly account snapshot on '+when(w.stamp)+(w.resets?' • reset '+when(w.resets):''):'Weekly snapshot unavailable');
+ const k=$('kind').value,days=u?.days||[],vals=days.map(x=>!x.events?null:k==='new'?Math.max(0,x.inp-x.cache):x[k]);
+ const all=vals.filter(x=>x!=null);if(!all.length){set('metric','Usage records unavailable');return}
+ let last=vals.slice(-7),prev=vals.slice(0,7),total=a=>a.reduce((s,x)=>s+(x||0),0),a=total(last),b=total(prev);
+ set('metric','Now  '+num(a)+' ('+last.filter(x=>x!=null).length+'/7 days)  /  prior  '+num(b)+' ('+prev.filter(x=>x!=null).length+'/7 days)');$('bars').replaceChildren();
+ const label=i=>days[i].day+'  ·  '+(vals[i]===null?'No events':num(vals[i])+' tokens');
+ const note=()=>set('detail',label(days.length-1)+' so far');note();
+ for(let i=0;i<days.length;i++){let b=document.createElement('div');b.className=i<7?'bar old':'bar';b.tabIndex=0;b.title=label(i);b.setAttribute('aria-label',label(i));b.style.height=(vals[i]===null?0:Math.max(2,89*vals[i]/Math.max(...all,1)))+'px';let t=document.createElement('span');t.textContent=days[i].day.slice(-2);b.append(t);b.onfocus=b.onmouseenter=()=>set('detail',label(i));b.onblur=b.onmouseleave=note;$('bars').append(b)}
+}
+for(const id of ['period','project','filter'])$(id).oninput=()=>{max=10;paint()};
+for(const id of ['registry','history'])$(id).onclick=()=>{registry=id==='registry';max=10;$('filter').value='';paint()};
+$('next').onclick=()=>{max+=25;paint()};$('kind').onchange=chart;paint();chart();
+</script></body></html>
