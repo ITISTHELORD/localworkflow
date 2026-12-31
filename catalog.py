@@ -30,7 +30,10 @@ def project(c,name):
     row=c.execute('select * from projects where name=?',(name,)).fetchone()
     if row: return row['name'],json.loads(row['config'])
     if name!='.' and not Path(name).is_absolute(): raise ValueError('Unknown project. Use list or pass its absolute project directory.')
-    p=Path(name).resolve(strict=True)
+    try:
+        p=Path(name).resolve(strict=True)
+    except (FileNotFoundError, NotADirectoryError) as exc:
+        raise ValueError('Select an existing local source directory.') from exc
     if not p.is_dir() or str(p).startswith('\\\\'): raise ValueError('Select a local source directory.')
     u=Path.home()
     broad=[Path(p.anchor),u,u/'Documents',u/'Downloads',u/'Desktop',u/'Documents/Codex',*(Path(p.anchor)/n for n in ('GameDev','Downloads','Desktop','Users')),u/'AppData',u/'AppData/Local',ROOT]

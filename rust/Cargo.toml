@@ -10,7 +10,7 @@ crate-type=["rlib","cdylib"]
 name="LocalWorkflowMonitor"
 path="src/main.rs"
 [dependencies]
-rusqlite={version="=0.37.0",features=["bundled"]}
+rusqlite={version="=0.44.0",features=["bundled"]}
 serde_json="=1.0.157"
 regex="=1.13.2"
 sha2="=0.10.9"

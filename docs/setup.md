@@ -55,9 +55,18 @@ Missing adapters can limit particular commands. Start with the CLI and check ava
 
 ## Test
 
+A checkout with Python 3.14 can run the standard suite without a model, a prepared Codex profile or the Rust library.
+
 ~~~powershell
-py -3.14 -B -m unittest discover
+py -3.14 -I -B -m unittest discover -v
+~~~
+
+Seven checks depend on optional tools. Five require the verified Tokrim executable, one needs Tree-sitter with its C# grammar and one needs ast-grep. Missing integrations are reported as skipped. Other tests cover the fallback paths. An installed tool that fails a check needs investigation.
+
+To include the integrations, place the tools as listed above and repeat the Python command. The source checks used Tokrim 1.27.0, tree-sitter 0.26.1 and tree-sitter-c-sharp 0.25.1. Run the separate PowerShell checks in PowerShell 7 with Pester available. The Rust checks are in the [native build instructions](#rust-library-and-monitor).
+
+~~~powershell
 Invoke-Pester -Path .\Workflow.Tests.ps1
 ~~~
 
-The integration suite expects the corresponding local tools. The release checks used an isolated copy with the matching Tokrim and language tools provisioned, including ast-grep and a locally installed Headroom environment. The Rust suite can run independently. Report the exact failing command and missing component, without a personal project or unredacted diagnostic log.
+Report the failing command and missing component using a small example project. Redact personal paths, local chat labels and command output before sharing a report.

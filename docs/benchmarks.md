@@ -6,9 +6,9 @@
 
 | Source files | Python median | Rust median | Rust range | Median ratio |
 | ---: | ---: | ---: | ---: | ---: |
-| 100 | 13.124 ms | 2.125 ms | 2.004–2.696 ms | 6.18× |
-| 1,000 | 124.515 ms | 12.584 ms | 11.043–16.372 ms | 9.89× |
-| 5,000 | 600.854 ms | 54.209 ms | 48.147–62.812 ms | 11.08× |
+| 100 | 26.044 ms | 3.362 ms | 2.431–3.944 ms | 7.75× |
+| 1,000 | 232.243 ms | 15.741 ms | 15.226–17.271 ms | 14.75× |
+| 5,000 | 1,033.115 ms | 65.110 ms | 50.437–84.113 ms | 15.87× |
 
 ## Method
 
@@ -16,7 +16,7 @@ The script calls the same catalog.files function with and without its Rust backe
 
 The clock includes traversal, the native bridge where applicable, and collecting the returned records. The script checks that the requested backend actually ran. After timing, it sorts the results and compares file names, references, modification signatures and byte counts exactly. The ratio is the Python median divided by the Rust median. The CSV stores microseconds.
 
-This run used one Windows 11 Home Insider Preview PC, build 26320, with an AMD Ryzen 9 7900 and 31.1 GiB of usable RAM. Rust 1.100.1, the Windows x64 MSVC target and Python 3.14.7 were used. The system was in normal use. These local results reflect a warm filesystem. Performance varies with background load and hardware.
+The 31 December 2026 run used one Windows 11 Home Insider Preview PC, build 26320, with an AMD Ryzen 9 7900 and 31.1 GiB of usable RAM. Rust 1.100.1, the Windows x64 MSVC target and Python 3.14.7 were used. The system was in normal use. These local results reflect a warm filesystem. Performance varies with background load and hardware.
 
 The test exercises inventory only. It does not include parsing file contents, SQLite indexing, model generation, cache savings or a network filesystem. The monitor screenshots use example activity and do not supply these figures.
 
@@ -32,4 +32,4 @@ py -3.14 -I -B tools/benchmark.py --output inventory-samples.csv
 
 ## Other verification
 
-Six Rust tests, 84 Python tests and four Pester tests passed. The Python and PowerShell suites had the required optional tools available. They are separate from this benchmark.
+The standard Python suite passed 83 tests and skipped seven optional checks in a fresh checkout. With the optional tools installed, all 90 Python checks passed, along with six Rust and four Pester checks. These tests are separate from the benchmark.

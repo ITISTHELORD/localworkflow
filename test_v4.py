@@ -23,11 +23,25 @@ class TestV4(unittest.TestCase):
         self.key,self.spec=catalog.project(self.c,str(d))
         catalog.index(self.c,self.key,self.spec)
         v4.tables(self.c)
+    def test_missing_csharp_parser(self):
+        with patch.dict(sys.modules,{'tree_sitter':None,'tree_sitter_c_sharp':None}):
+            with self.assertRaisesRegex(ValueError,'tree-sitter-c-sharp'):
+                src.lookup(self.c,self.key,'calls','One',[],fresh=True)
+    def test_missing_structure_command(self):
+        with patch.object(src,'KITS',self.p/'empty'):
+            with self.assertRaisesRegex(ValueError,'ast-grep.exe'):
+                src.lookup(self.c,self.key,'structure','a.One()', ['Unit.cs'],fresh=True)
     def test_calls(self):
+        from importlib.util import find_spec
+        code=src.ROOT/'integrations/v31/code'
+        with patch.object(sys,'path',[str(code),*sys.path]):
+            if not all(find_spec(m) for m in ['tree_sitter','tree_sitter_c_sharp']):
+                self.skipTest('Optional Tree-sitter C# parser is absent')
         msg,hit=src.lookup(self.c,self.key,'calls','One',[])
         self.assertIn('3 calls',msg)
         self.assertFalse(hit)
         self.assertTrue(src.lookup(self.c,self.key,'calls','One',[])[1])
+    @unittest.skipUnless((src.KITS/'ast-grep.exe').exists(), 'Optional ast-grep is absent')
     def test_structure(self):
         self.assertIn('1 structural hits',src.lookup(self.c,self.key,'structure','a.One()', ['Unit.cs'])[0])
     def test_watch_queue(self):

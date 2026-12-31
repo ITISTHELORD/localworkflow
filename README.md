@@ -38,7 +38,7 @@ Use `flow.py COMMAND --help` for arguments. Review drafts and commands before ap
 
 ## Native acceleration
 
-The [inventory benchmark](docs/benchmarks.md) enumerated a generated 5,000-file tree in a median **54.2 ms** with the Rust library and **600.9 ms** with the Python fallback. The measurements include the Python bridge and record collection. Search ranking, indexing file contents and model inference are different operations.
+The [inventory benchmark](docs/benchmarks.md) enumerated a generated 5,000-file tree in a median **65.1 ms** with the Rust library and **1,033.1 ms** with the Python fallback. The measurements include the Python bridge and record collection. Search ranking, indexing file contents and model inference are different operations.
 
 Go to [setup](docs/setup.md) to build the DLL, run the checks or use the standalone monitor.
 
@@ -46,4 +46,4 @@ Go to [setup](docs/setup.md) to build the DLL, run the checks or use the standal
 
 Keep `local/`, `settings.json` and `profiles.json` private. The index, terminal receipts, cached output and reports can contain paths, source fragments or identifiers. Reports can resolve chat labels from a local session index. Usage import defaults to off. Inspect generated reports before sharing them and keep sensitive commands out of the runner.
 
-This checkout contains no live project aliases, login tasks, model weights, chat history or integration binaries. [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Rust dependency inventory](docs/dependencies.md)
+This checkout contains no live project aliases, login tasks, model weights, chat history or integration binaries. [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Rust dependency inventory](docs/dependencies.md)

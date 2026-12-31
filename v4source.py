@@ -61,9 +61,14 @@ def snapshot(c,key,spec,tag='snapshot',accept=False,note=''):
     if accept or not last:store(dest,doc)
     return doc,updates,last
 def parser():
-    sys.path.insert(0,str(ROOT/'integrations/v31/code'))
-    from tree_sitter import Parser,Language
-    import tree_sitter_c_sharp
+    path = str(ROOT/'integrations/v31/code')
+    if path not in sys.path:
+        sys.path.insert(0,path)
+    try:
+        from tree_sitter import Parser,Language
+        import tree_sitter_c_sharp
+    except ImportError as exc:
+        raise ValueError('The calls command needs tree-sitter and tree-sitter-c-sharp. See docs/setup.md.') from exc
     return Parser(Language(tree_sitter_c_sharp.language()))
 def direct(tree,name):
     nodes=[tree.root_node];hits=[]
@@ -111,7 +116,10 @@ def lookup(c,key,mode,q,files,fresh=False):
                 if tree.root_node.has_error:bad+=1
                 hits=direct(tree,q)
             else:
-                p=sp.run([KITS/'ast-grep.exe','run','--lang','csharp','--pattern',q,'--stdin','--json=stream'],input=body.encode(),cwd=KITS,capture_output=True,timeout=12,creationflags=HIDDEN|NICE)
+                helper=KITS/'ast-grep.exe'
+                if not helper.is_file():
+                    raise ValueError('The structure command needs integrations/v4/ast-grep.exe. See docs/setup.md.')
+                p=sp.run([helper,'run','--lang','csharp','--pattern',q,'--stdin','--json=stream'],input=body.encode(),cwd=KITS,capture_output=True,timeout=12,creationflags=HIDDEN|NICE)
                 if p.returncode not in (0,1) or p.stderr.strip():raise ValueError('Check the C# ast-grep pattern.')
                 hits=[(x['range']['start']['line']+1,x['range']['start']['column']+1) for x in map(json.loads,p.stdout.splitlines())]
             if hits:

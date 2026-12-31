@@ -41,6 +41,17 @@ class Cases(unittest.TestCase):
     def test_scope(self):
         for name in (str(Path.home()),str(Path.home()/'.codex'),str(Path.home().anchor)):
             with self.assertRaises(ValueError):cat.project(self.c,name)
+    def test_clean_home_without_codex(self):
+        clean=self.root/'clean-home'
+        clean.mkdir()
+        with patch.object(Path,'home',return_value=clean):
+            for name in (clean/'.codex',clean/'missing'):
+                with self.assertRaisesRegex(ValueError,'existing local source directory'):
+                    cat.project(self.c,str(name))
+                self.assertFalse(name.exists())
+            (clean/'.codex').mkdir()
+            with self.assertRaisesRegex(ValueError,'specific source project'):
+                cat.project(self.c,str(clean/'.codex'))
     def test_lookup_changed_source(self):
         self.index();data=cat.pick(self.c,self.key,'unit.py')
         self.file.write_text('different')
