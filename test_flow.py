@@ -52,6 +52,18 @@ class Cases(unittest.TestCase):
             (clean/'.codex').mkdir()
             with self.assertRaisesRegex(ValueError,'specific source project'):
                 cat.project(self.c,str(clean/'.codex'))
+        # Reproduce different spellings of the same Windows path without
+        # requiring short-name support, a junction or administrator rights.
+        for child in ('container','Documents','.codex/inner'):
+            (clean/child).mkdir()
+        private=str(clean/'.codex/inner')
+        self.c.execute('insert into projects(name,path,config) values(?,?,?)',
+                       ('old-saved-alias',private,json.dumps({'path':private})))
+        with patch.object(Path,'home',return_value=clean/'container'/'..'):
+            for item in (str(clean),str(clean/'Documents'),str(clean/'.codex'),private,'old-saved-alias'):
+                with self.subTest(path=item),self.assertRaisesRegex(ValueError,'specific source project'):
+                    cat.project(self.c,item)
+            self.assertEqual(cat.project(self.c,self.key)[0],self.key)
     def test_lookup_changed_source(self):
         self.index();data=cat.pick(self.c,self.key,'unit.py')
         self.file.write_text('different')

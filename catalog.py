@@ -28,21 +28,26 @@ def db():
 def project(c,name):
     name=name or str(Path.cwd())
     row=c.execute('select * from projects where name=?',(name,)).fetchone()
-    if row: return row['name'],json.loads(row['config'])
-    if name!='.' and not Path(name).is_absolute(): raise ValueError('Unknown project. Use list or pass its absolute project directory.')
+    spec=json.loads(row['config']) if row else None
+    requested=spec['path'] if row else name
+    if requested!='.' and not Path(requested).is_absolute(): raise ValueError('Unknown project. Use list or pass its absolute project directory.')
     try:
-        p=Path(name).resolve(strict=True)
+        p=Path(requested).resolve(strict=True)
     except (FileNotFoundError, NotADirectoryError) as exc:
         raise ValueError('Select an existing local source directory.') from exc
     if not p.is_dir() or str(p).startswith('\\\\'): raise ValueError('Select a local source directory.')
-    u=Path.home()
+    # A Windows home can use a short path such as RUNNER~1. Compare the
+    # resolved directories on both sides, including when reopening a saved alias.
+    u=Path.home().resolve()
     broad=[Path(p.anchor),u,u/'Documents',u/'Downloads',u/'Desktop',u/'Documents/Codex',*(Path(p.anchor)/n for n in ('GameDev','Downloads','Desktop','Users')),u/'AppData',u/'AppData/Local',ROOT]
-    if p in broad or any(p.is_relative_to(x) for x in (u/'.codex',Path(os.environ['SystemRoot']),ROOT,Path('C:/Program Files'),Path('C:/Program Files (x86)'))):
+    if p in broad or any(p.is_relative_to(x) for x in (u/'.codex',(u/'.codex').resolve(),Path(os.environ['SystemRoot']),ROOT,Path('C:/Program Files'),Path('C:/Program Files (x86)'))):
         raise ValueError('Select a specific source project instead of a system, personal or container folder.')
-    for row in c.execute('select * from projects order by length(path) desc'):
-        if p==Path(row['path']): return row['name'],json.loads(row['config'])
     if any(x.lower() in {'auth','credentials','secrets','.ssh','.aws','.git','.gnupg'} for x in p.parts):
         raise ValueError('Excluded location.')
+    if row:
+        return row['name'],dict(spec,path=str(p))
+    for saved in c.execute('select * from projects order by length(path) desc'):
+        if p==Path(saved['path']): return saved['name'],dict(json.loads(saved['config']),path=str(p))
     key=p.name
     if c.execute('select 1 from projects where name=?',(key,)).fetchone(): key+='-'+hashlib.sha256(str(p).encode()).hexdigest()[:7]
     spec={'path':str(p),'version':'Local folder'}
