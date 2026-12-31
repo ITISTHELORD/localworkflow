@@ -5,5 +5,6 @@
   "minimum_ram_mib": 8500,
   "busy_gpu_percent": 35,
   "cpu_threads": 4,
-  "codex_usage": false
+  "codex_usage": false,
+  "measure_tokens": false
 }

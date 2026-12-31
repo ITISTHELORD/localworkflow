@@ -202,7 +202,7 @@ impl Canvas {
             10,
             210,
             32,
-            &format!("v5    /    Rust + Python"),
+            "v5.1    /    Rust + Python",
             13,
             TEAL,
             true,
@@ -272,7 +272,7 @@ impl Canvas {
         for (x, w, t, key, c) in [
             (35, 164, "LOOKUP MEDIAN", "speed", WHITE),
             (207, 130, "CACHE HITS", "cache", BLUE),
-            (348, 140, "OUTPUT SAVED", "saving", TEAL),
+            (348, 140, "BYTES SAVED", "saving", TEAL),
         ] {
             self.line(x, 280, w, t, 12, MUTED, true);
             self.line(x, 301, w, m.val(key), 21, c, true);
@@ -378,7 +378,7 @@ impl Canvas {
                     .unwrap_or_default()
                     .into()
             }
-            10 => "Output savings measure UTF-8 bytes, not account usage.".into(),
+            10 => "Percent uses UTF-8 bytes. Token counts use o200k_base including recalls. Account usage varies.".into(),
             _ => format!("Live every 2 seconds while open     ·     {}", m.stamp),
         };
         self.text(20, 647, 480, 21, &foot, 12, MUTED, false, DT_CENTER);
@@ -462,21 +462,7 @@ unsafe fn tray(hwnd: HWND, msg: u32) {
     }
 }
 fn launch(console: bool) {
-    let mut command = if console {
-        Command::new(
-            root()
-                .parent()
-                .unwrap()
-                .join("Programs/Python/Python314/python.exe"),
-        )
-    } else {
-        Command::new(
-            root()
-                .parent()
-                .unwrap()
-                .join("Programs/Python/Python314/pythonw.exe"),
-        )
-    };
+    let mut command = Command::new(crate::python(console));
     command.args(["-I", "-B"]).current_dir(root());
     if console {
         command
@@ -647,10 +633,7 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
     0
 }
 fn probe() -> bool {
-    let py = root()
-        .parent()
-        .unwrap()
-        .join("Programs/Python/Python314/python.exe");
+    let py = crate::python(true);
     Command::new(py)
         .args(["-I", "-B"])
         .arg(root().join("activation/activate.py"))

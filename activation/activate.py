@@ -14,6 +14,11 @@ def probe():
         a=flow.parser().parse_args(['auto','fixture','find calls to Example','--file','Example.cs'])
         if flow.route(a)!='calls':raise RuntimeError()
     except Exception:return ['router']
+    if (ROOT/'runtime/python.exe').is_file():
+        # A standalone installation can operate without a model, Codex or a
+        # Desktop Commander configuration. Check optional adapters with status.
+        if native5.request('count_o200k',texts=['hello world'])!=[2]:problems.append('tokenizer')
+        return problems
     try:trim.checked_exe()
     except Exception:problems.append('Tokrim')
     try:

@@ -3,6 +3,71 @@ import datetime as dt, json, re, hashlib, time, sqlite3, os
 from pathlib import Path
 from engine import CFG, STATE
 
+def current_counts(folder=None):
+    """Read the latest cumulative counter for this thread only. No imports or DB writes."""
+    thread=os.environ.get('CODEX_THREAD_ID','')
+    if not re.fullmatch(r'(?i)[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}',thread):
+        raise ValueError('Run inside a Codex terminal that provides CODEX_THREAD_ID.')
+    base=Path(os.environ.get('CODEX_HOME') or Path.home()/'.codex')
+    root=Path(folder) if folder is not None else base/'sessions'
+    if not root.is_absolute() or str(root).startswith('\\\\') or root.is_symlink() or root.is_junction():
+        raise ValueError('Choose a local Codex sessions folder.')
+    latest=None
+    fields=('input_tokens','cached_input_tokens','output_tokens','total_tokens')
+    for path in root.glob('????/??/??/*-'+thread+'.jsonl'):
+        if not path.name.startswith('rollout-') or not path.is_file() or path.stat().st_nlink!=1:
+            continue
+        if any(p.is_symlink() or p.is_junction() for p in (path,*list(path.parents)[:3])):
+            continue
+        with path.open('rb') as stream:
+            limit=path.stat().st_size
+            while stream.tell()<limit:
+                line=stream.readline(32769)
+                if not line:
+                    break
+                if len(line)>32768 or not line.endswith(b'\n'):
+                    while line and not line.endswith(b'\n'):
+                        line=stream.readline(32769)
+                    continue
+                if not re.search(rb'"type"\s*:\s*"event_msg".*?"type"\s*:\s*"token_count"',line[:256]):
+                    continue
+                try:
+                    item=json.loads(line)
+                    if item['type']!='event_msg' or item['payload']['type']!='token_count':
+                        continue
+                    stamp=dt.datetime.fromisoformat(item['timestamp']).timestamp()
+                    counter=item['payload']['info']['total_token_usage']
+                    values={k:counter[k] for k in fields}
+                    if any(type(n) is not int or n<0 for n in values.values()):
+                        continue
+                    if values['cached_input_tokens']>values['input_tokens']:
+                        continue
+                    if latest is None or stamp>=latest[0]:
+                        latest=stamp,values
+                except (KeyError,ValueError,TypeError,OverflowError,OSError):
+                    continue
+    if latest is None:
+        raise ValueError('No cumulative token count found for the current thread. No estimate substituted.')
+    stamp,counter=latest
+    return dict(**counter, uncached_input_tokens=counter['input_tokens']-counter['cached_input_tokens'],
+                as_of=dt.datetime.fromtimestamp(stamp,dt.timezone.utc).isoformat())
+
+def current_cli(argv):
+    import argparse
+    parser=argparse.ArgumentParser(prog='flow.py usage', description='Show only this chat’s latest saved token counts.')
+    parser.add_argument('--current-chat',action='store_true',required=True)
+    parser.add_argument('--json',action='store_true')
+    args=parser.parse_args(argv)
+    result=current_counts()
+    if args.json:
+        print(json.dumps(result))
+    else:
+        print(f"Codex | current chat | {result['as_of']}")
+        print(f"Input {result['input_tokens']:,} (cached {result['cached_input_tokens']:,}, uncached {result['uncached_input_tokens']:,})")
+        print(f"Output {result['output_tokens']:,} | reported total {result['total_tokens']:,}")
+        print('Cumulative usage. Savings require a separate baseline.')
+    return 0
+
 def log(c,key,action,report,source=0,stats=None,hit=False,start=None,status='ok'):
     rows=stats or []
     sent=len(report.encode('utf-8'))

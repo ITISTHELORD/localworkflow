@@ -70,12 +70,16 @@ class Cases(unittest.TestCase):
         for s in ('short',json.dumps({'data':LONG}),json.dumps(['array',LONG]),'[LW3 x]'+RUST,'[tkr: saved]'+RUST):
             self.assertEqual(trim.reduce_text(s)[0],s)
         with self.assertRaises(ValueError):trim.deliver(b'ab\0','log')
-    def test_clean_checkout_unfiltered(self):
+    def test_clean_checkout_progress_only(self):
         with patch.object(trim,'EXE',self.root/'not-installed.exe'):
-            for text,kind in [(RUST,'log'),(LONG,'list'),(LONG+'warning: read this\n','log')]:
-                self.assertEqual(trim.reduce_text(text,kind),(text,'fallback'))
+            for text,kind in [(LONG,'list'),(LONG+'warning: read this\n','log')]:
+                self.assertEqual(trim.reduce_text(text,kind),(text,'original'))
                 self.assertEqual(trim.deliver(text.encode(),kind),text)
             self.assertFalse(list(self.root.rglob('*.raw')))
+            result=trim.deliver(RUST.encode(),'log')
+            self.assertIn('100 passed',result)
+            self.assertIn('progress | recall ',result)
+            self.assertNotIn('mod::item_42',result)
     def test_unverified_formatter_not_executed(self):
         fake=self.root/'fake.exe'
         fake.write_bytes(b'fixture')
@@ -123,6 +127,8 @@ class Cases(unittest.TestCase):
     def test_no_v2_double_attach(self):
         with self.assertRaises(ValueError):configure.revised(b'<!-- LocalWorkflow v2 -->','attach')
     def test_bad_digest(self):
-        with patch.object(trim,'DIGEST','unexpected'):
+        marker=self.root/'formatter.exe'
+        marker.write_text('fixture')
+        with patch.object(trim,'EXE',marker),patch.object(trim,'DIGEST','unexpected'):
             self.assertEqual(trim.reduce_text(RUST),(RUST,'fallback'))
 if __name__=='__main__':unittest.main()

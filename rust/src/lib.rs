@@ -502,14 +502,65 @@ pub fn report(base: &Path, index: &Path, ts: f64) -> V {
                 ))
             }
         }
+        if let Ok((pairs, net, missed)) = c.query_row(
+            "select sum(pairs),sum(before-after-returned),sum(missed) from token_days",
+            [],
+            |r| {
+                Ok((
+                    r.get::<_, i64>(0)?,
+                    r.get::<_, i64>(1)?,
+                    r.get::<_, i64>(2)?,
+                ))
+            },
+        ) {
+            if pairs > 0 && missed == 0 {
+                o["trim"] = json!(format!(
+                    "{} {} tokens · {} measured outputs incl. recalls",
+                    comma(net.saturating_abs()),
+                    if net < 0 { "extra" } else { "fewer" },
+                    comma(pairs)
+                ));
+            } else if missed > 0 {
+                o["trim"] = json!("Token counts incomplete · see dashboard");
+            }
+        }
     } else {
         o["trim"] = json!("Output statistics unavailable")
     }
     o
 }
+// The vocabulary is compiled into the DLL. Never treat literal text in a build
+// log (including special-token spellings) as tokenizer control instructions.
+fn token_counts(v: &V) -> Any<V> {
+    let rows = v["texts"].as_array().ok_or("texts")?;
+    if rows.is_empty() || rows.len() > 2 {
+        return Err("expected one or two strings".into());
+    }
+    let mut counts = Vec::with_capacity(rows.len());
+    for row in rows {
+        let text = row.as_str().ok_or("text")?;
+        if text.len() > 1024 * 1024 || text.split_whitespace().any(|s| s.len() > 8192) {
+            return Err("outside measurement limits".into());
+        }
+        let mut spaces = 0;
+        for ch in text.chars() {
+            spaces = if ch.is_whitespace() { spaces + 1 } else { 0 };
+            if spaces > 8192 {
+                return Err("long whitespace sequence".into());
+            }
+        }
+        counts.push(
+            tiktoken_rs::o200k_base_singleton()
+                .encode_ordinary(text)
+                .len(),
+        );
+    }
+    Ok(json!(counts))
+}
 fn service(v: V) -> Any<V> {
     match v["method"].as_str() {
         Some("version") => Ok(json!(VERSION)),
+        Some("count_o200k") => token_counts(&v),
         Some("begin" | "finish") => receipt(&v),
         Some("inventory") => files(&v),
         Some("report") => Ok(report(
@@ -547,6 +598,41 @@ pub unsafe extern "C" fn lw_free(p: *mut c_char) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn token_inputs() {
+        assert_eq!(
+            service(json!({"method":"count_o200k","texts":["hello world",""]})).unwrap(),
+            json!([2, 0])
+        );
+        for bad in [
+            json!([]),
+            json!(["a", "b", "c"]),
+            json!([0]),
+            json!(["x".repeat(8193)]),
+            json!([" ".repeat(8193)]),
+        ] {
+            assert!(service(json!({"method":"count_o200k","texts":bad})).is_err());
+        }
+    }
+    #[test]
+    fn measured_text_in_report() {
+        let dir = std::env::temp_dir().join(format!("lw-report-{}-{}", std::process::id(), now()));
+        fs::create_dir(&dir).unwrap();
+        let path = dir.join("trim.sqlite");
+        let conn = Connection::open(&path).unwrap();
+        conn.execute_batch(
+            "CREATE TABLE token_days(pairs,before,after,returned,missed);
+            INSERT INTO token_days VALUES(1,100,10,110,0);",
+        )
+        .unwrap();
+        let render = || report(&dir, &dir.join("no-index"), now())["trim"].to_string();
+        assert!(render().contains("20 extra tokens"));
+        conn.execute("UPDATE token_days SET missed=1", []).unwrap();
+        assert!(render().contains("incomplete"));
+        drop(conn);
+        fs::remove_file(path).unwrap();
+        fs::remove_dir(dir).unwrap();
+    }
     #[test]
     fn numbers() {
         assert_eq!(comma(45123), "45,123");

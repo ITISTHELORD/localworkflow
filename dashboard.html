@@ -45,8 +45,11 @@ update();
 <div class="pair">
 <section><div class="row"><h2>Recent workflow checks</h2><span id="runSummary"></span></div><div style="overflow:auto;max-height:300px"><table style="width:100%"><thead><tr><th>Time</th><th>Project</th><th>Check</th><th>Result</th><th>Time (ms)</th><th>Output</th><th>Source ID</th></tr></thead><tbody id="runList"></tbody></table></div><small>Latest 120 operations across projects. Output estimates use four bytes per token. Review flagged comparisons before accepting a new baseline.</small></section>
 <section><h2>Source lookups</h2><p id="lookupStats"></p><small>Successful lookups across all projects. The local cache keeps line numbers for unchanged sources.</small></section>
-<section><h2>Terminal output · Tokrim and LocalWorkflow</h2>
-<p id="trimStats"></p><small>All projects, all time. Counts run and compact output before any later recalls. Four UTF-8 bytes per estimated token. Codex usage is measured separately.</small></section>
+<section><h2>Terminal output · LocalWorkflow 5.1</h2>
+<p id="trimStats"></p><small>All projects, all time. Bytes are measured before any recall.</small>
+<h3>Measured tool text · o200k_base</h3>
+<p id="tokenStats"></p><small id="tokenDetail"></small>
+<p><small>The local tokenizer counts ordinary text returned by measured commands, including recovery markers and subsequent recalls. Codex may truncate, cache or reuse this text. This figure cannot predict billing or changes in your allowance.</small></p></section>
 <section><h2>Compact response sizes</h2><p id="eligible"></p>
 <div class="sp row"><b>Whole source files</b><span id="full" class="muted"></span></div><div class="track"><div class="ink" id="rawbar"></div></div>
 <div class="row"><b>Compact responses</b><span id="sent" class="muted"></span></div><div class="track"><div class="ink" id="smallbar" style="background:#13a383"></div></div>
@@ -66,7 +69,10 @@ set('runSummary',d.runs4.length+' runs   /   '+d.runs4.filter(x=>x.hit).length+'
 for(const r of d.runs4){const tr=document.createElement('tr');for(const value of [when(r.stamp),r.project,r.op+(r.hit?' · cached':''),r.rc?'Review ('+r.rc+')':'OK',num(r.ms),'~'+num(r.bytes/4)+' tokens',r.rev||'–']){const td=document.createElement('td');td.textContent=value;tr.appendChild(td)}$('runList').appendChild(tr)}
 const adapters={refs:'Serena references',symbol:'Serena symbols',outline:'Headroom outlines',context:'Context Mode'};
 set('lookupStats',Object.entries(adapters).map(([k,v])=>{const r=(d.sources||[]).find(x=>x.action===k);return v+'   '+(r ? num(r.runs)+' runs, '+num(r.hits)+' cached' : '0 runs')}).join('   /   '));
-set('trimStats',d.trim ? num(d.trim.runs)+' outputs   /   '+sz(d.trim.raw)+' to '+sz(d.trim.sent)+'   /   '+d.trim.cut+'% smaller   /   ~'+num((d.trim.raw-d.trim.sent)/4)+' tokens saved' : 'Savings data unavailable');
+set('trimStats',d.trim ? num(d.trim.runs)+' outputs   /   '+sz(d.trim.raw)+' to '+sz(d.trim.sent)+'   /   '+d.trim.cut+'% smaller' : 'Savings data unavailable');
+const tm=d.trim?.tokens;
+set('tokenStats',tm?.net!=null?num(Math.abs(tm.net))+(tm.net<0?' extra':' fewer')+' tool-text tokens':tm?.missed?'Incomplete measurement':'No measurements yet');
+set('tokenDetail',tm?.pairs||tm?.missed?num(tm.pairs)+' measured outputs out of '+num(d.trim.runs)+'   /   '+num(tm.before)+' raw   /   '+num(tm.after)+' returned   /   '+num(tm.returned)+' recalled   /   '+num(tm.missed)+' unavailable':'Try LocalWorkflow.cmd demo or use run --tokens -- PROGRAM to measure the next check.');
 for(const p of d.projects)$('project').add(new Option(p.name,p.name));
 let registry=false,max=10;
 function row(parent,items,header=false){const tr=document.createElement('tr');for(const x of items){const td=document.createElement(header?'th':'td');td.textContent=x;if(['ok','Ready'].includes(x))td.className='ok';if(['error','needs review','Offline'].includes(x))td.className='warn';tr.append(td)}$(parent).append(tr)}

@@ -1,16 +1,17 @@
 # Windows Rust dependencies
 
-The list covers the native library and monitor. See the [third-party notices](../THIRD-PARTY-NOTICES.md) for optional command-line tools.
-
-This inventory lists 48 registry packages reachable in the locked Windows x64 Cargo metadata graph, including build and test dependencies. Links point to the exact crate release. Licence expressions are copied from package metadata. A package can offer several alternatives. Other targets can resolve additional crates. Check the original notices for the actual components before distributing a compiled application.
-
-Reproduce with `cargo metadata --locked --format-version 1 --filter-platform x86_64-pc-windows-msvc` for each Cargo workspace. Local path packages are documented in the source tree.
+The locked Windows x64 graph contains 56 registry packages, including build tools. The setup includes upstream notices in <code>licences/</code>. Other target platforms can differ. See the [source credits](../THIRD-PARTY-NOTICES.md) and [build instructions](release.md).
 
 | Crate | Version | Declared licence |
 | --- | --- | --- |
 | [aho-corasick](https://crates.io/crates/aho-corasick/1.1.5) | 1.1.5 | Unlicense OR MIT |
+| [anyhow](https://crates.io/crates/anyhow/1.0.105) | 1.0.105 | MIT OR Apache-2.0 |
+| [base64](https://crates.io/crates/base64/0.22.1) | 0.22.1 | MIT OR Apache-2.0 |
+| [bit-set](https://crates.io/crates/bit-set/0.8.0) | 0.8.0 | Apache-2.0 OR MIT |
+| [bit-vec](https://crates.io/crates/bit-vec/0.8.0) | 0.8.0 | Apache-2.0 OR MIT |
 | [bitflags](https://crates.io/crates/bitflags/2.13.2) | 2.13.2 | MIT OR Apache-2.0 |
 | [block-buffer](https://crates.io/crates/block-buffer/0.10.4) | 0.10.4 | MIT OR Apache-2.0 |
+| [bstr](https://crates.io/crates/bstr/1.14.0) | 1.14.0 | MIT OR Apache-2.0 |
 | [cc](https://crates.io/crates/cc/1.14.0) | 1.14.0 | MIT OR Apache-2.0 |
 | [cfg-if](https://crates.io/crates/cfg-if/1.0.5) | 1.0.5 | MIT OR Apache-2.0 |
 | [cpufeatures](https://crates.io/crates/cpufeatures/0.2.17) | 0.2.17 | MIT OR Apache-2.0 |
@@ -18,6 +19,7 @@ Reproduce with `cargo metadata --locked --format-version 1 --filter-platform x86
 | [digest](https://crates.io/crates/digest/0.10.7) | 0.10.7 | MIT OR Apache-2.0 |
 | [fallible-iterator](https://crates.io/crates/fallible-iterator/0.3.0) | 0.3.0 | MIT/Apache-2.0 |
 | [fallible-streaming-iterator](https://crates.io/crates/fallible-streaming-iterator/0.1.9) | 0.1.9 | MIT/Apache-2.0 |
+| [fancy-regex](https://crates.io/crates/fancy-regex/0.19.2) | 0.19.2 | MIT |
 | [find-msvc-tools](https://crates.io/crates/find-msvc-tools/0.1.18) | 0.1.18 | MIT OR Apache-2.0 |
 | [foldhash](https://crates.io/crates/foldhash/0.2.0) | 0.2.0 | Zlib |
 | [generic-array](https://crates.io/crates/generic-array/0.14.7) | 0.14.7 | MIT |
@@ -33,12 +35,14 @@ Reproduce with `cargo metadata --locked --format-version 1 --filter-platform x86
 | [regex-automata](https://crates.io/crates/regex-automata/0.4.19) | 0.4.19 | MIT OR Apache-2.0 |
 | [regex-syntax](https://crates.io/crates/regex-syntax/0.8.12) | 0.8.12 | MIT OR Apache-2.0 |
 | [rusqlite](https://crates.io/crates/rusqlite/0.44.0) | 0.44.0 | MIT |
+| [rustc-hash](https://crates.io/crates/rustc-hash/2.1.5) | 2.1.5 | Apache-2.0 OR MIT |
 | [serde_core](https://crates.io/crates/serde_core/1.0.230) | 1.0.230 | MIT OR Apache-2.0 |
 | [serde_json](https://crates.io/crates/serde_json/1.0.157) | 1.0.157 | MIT OR Apache-2.0 |
 | [sha2](https://crates.io/crates/sha2/0.10.9) | 0.10.9 | MIT OR Apache-2.0 |
 | [shlex](https://crates.io/crates/shlex/2.0.1) | 2.0.1 | MIT OR Apache-2.0 |
 | [smallvec](https://crates.io/crates/smallvec/1.16.6) | 1.16.6 | MIT OR Apache-2.0 |
 | [syn](https://crates.io/crates/syn/2.0.119) | 2.0.119 | MIT OR Apache-2.0 |
+| [tiktoken-rs](https://crates.io/crates/tiktoken-rs/0.12.1) | 0.12.1 | MIT |
 | [typenum](https://crates.io/crates/typenum/1.20.1) | 1.20.1 | MIT OR Apache-2.0 |
 | [unicode-ident](https://crates.io/crates/unicode-ident/1.0.27) | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 |
 | [vcpkg](https://crates.io/crates/vcpkg/0.2.15) | 0.2.15 | MIT/Apache-2.0 |

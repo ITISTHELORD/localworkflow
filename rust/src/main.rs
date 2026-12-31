@@ -4,7 +4,25 @@ mod perf;
 mod watch;
 use std::{env, path::PathBuf};
 fn root() -> PathBuf {
+    if let Some(dir) = env::current_exe()
+        .ok()
+        .and_then(|p| p.parent()?.parent().map(PathBuf::from))
+    {
+        if dir.join("flow.py").is_file() && dir.join("activation/activate.py").is_file() {
+            return dir;
+        }
+    }
     PathBuf::from(env::var_os("LOCALAPPDATA").unwrap()).join("LocalWorkflow")
+}
+fn python(console: bool) -> PathBuf {
+    let exe = if console { "python.exe" } else { "pythonw.exe" };
+    let bundled = root().join("runtime").join(exe);
+    if bundled.is_file() {
+        return bundled;
+    }
+    PathBuf::from(env::var_os("LOCALAPPDATA").unwrap())
+        .join("Programs/Python/Python314")
+        .join(exe)
 }
 fn index() -> PathBuf {
     PathBuf::from(env::var_os("USERPROFILE").unwrap()).join(".codex/session_index.jsonl")

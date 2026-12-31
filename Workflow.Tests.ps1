@@ -9,6 +9,7 @@ Describe 'LocalWorkflow source defaults' {
     It 'leaves personal usage import off in the example' {
         $settings = Get-Content -LiteralPath (Join-Path $SourceRoot 'settings.example.json') -Raw | ConvertFrom-Json
         $settings.codex_usage | Should -BeFalse
+        $settings.measure_tokens | Should -BeFalse
     }
     It 'ignores local state, profiles, and settings' {
         $rules = Get-Content -LiteralPath (Join-Path $SourceRoot '.gitignore')

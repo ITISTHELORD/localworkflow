@@ -1,0 +1,110 @@
+test_archive (test_flow.Cases.test_archive) ... ok
+test_auto_project (test_flow.Cases.test_auto_project) ... ok
+test_bounded_failures (test_flow.Cases.test_bounded_failures) ... ok
+test_cache (test_flow.Cases.test_cache) ... ok
+test_clean_home_without_codex (test_flow.Cases.test_clean_home_without_codex) ... ok
+test_dashboard_syntax (test_flow.Cases.test_dashboard_syntax) ... ok
+test_duplicate_files (test_flow.Cases.test_duplicate_files) ... ok
+test_filter (test_flow.Cases.test_filter) ... ok
+test_html_safe (test_flow.Cases.test_html_safe) ... ok
+test_incremental (test_flow.Cases.test_incremental) ... ok
+test_lookup_changed_source (test_flow.Cases.test_lookup_changed_source) ... ok
+test_metric_integrity (test_flow.Cases.test_metric_integrity) ... ok
+test_missing_model_exits_before_inference (test_flow.Cases.test_missing_model_exits_before_inference) ... ok
+test_no_model (test_flow.Cases.test_no_model) ... ok
+test_preserve_line_endings (test_flow.Cases.test_preserve_line_endings) ... ok
+test_reject_unsafe_examples (test_flow.Cases.test_reject_unsafe_examples) ... ok
+test_repair_two_attempts (test_flow.Cases.test_repair_two_attempts) ... ok
+test_rollback (test_flow.Cases.test_rollback) ... ok
+test_routing (test_flow.Cases.test_routing) ... ok
+test_scope (test_flow.Cases.test_scope) ... ok
+test_script_not_executed (test_flow.Cases.test_script_not_executed) ... ok
+test_secret (test_flow.Cases.test_secret) ... ok
+test_usage_incremental (test_flow.Cases.test_usage_incremental) ... ok
+test_usage_off_ignores_import (test_flow.Cases.test_usage_off_ignores_import) ... ok
+test_verify_batch (test_flow.Cases.test_verify_batch) ... ok
+test_auto (test_lenses.Lookups.test_auto) ... ok
+test_cache (test_lenses.Lookups.test_cache) ... ok
+test_context_miss (test_lenses.Lookups.test_context_miss) ... ok
+test_literal_is_not_code (test_lenses.Lookups.test_literal_is_not_code) ... ok
+test_missing_dependencies (test_lenses.Lookups.test_missing_dependencies) ... ok
+test_no_injection (test_lenses.Lookups.test_no_injection) ... ok
+test_outlines (test_lenses.Lookups.test_outlines) ... ok
+test_phrase_recovery (test_lenses.Lookups.test_phrase_recovery) ... ok
+test_references (test_lenses.Lookups.test_references) ... ok
+test_secret (test_lenses.Lookups.test_secret) ... ok
+test_stale (test_lenses.Lookups.test_stale) ... ok
+test_status_under_pressure (test_lenses.Lookups.test_status_under_pressure) ... ok
+test_tuple (test_lenses.Lookups.test_tuple) ... ok
+test_wrong_path (test_lenses.Lookups.test_wrong_path) ... ok
+test_disabled_has_no_tokenization_cost (test_meter.Measurement.test_disabled_has_no_tokenization_cost) ... ok
+test_existing_ledgers_do_not_invent_token_counts (test_meter.Measurement.test_existing_ledgers_do_not_invent_token_counts) ... ok
+test_expired_link_cleanup_keeps_aggregate (test_meter.Measurement.test_expired_link_cleanup_keeps_aggregate) ... ok
+test_failed_checks_are_measured_at_zero_reduction (test_meter.Measurement.test_failed_checks_are_measured_at_zero_reduction) ... ok
+test_generate_guidance_only (test_meter.Measurement.test_generate_guidance_only) ... ok
+test_incomplete_measurement_suppresses_total (test_meter.Measurement.test_incomplete_measurement_suppresses_total) ... ok
+test_independent_reference_vectors (test_meter.Measurement.test_independent_reference_vectors) ... ok
+test_json_is_machine_readable (test_meter.Measurement.test_json_is_machine_readable) ... ok
+test_missed_recall_is_reported (test_meter.Measurement.test_missed_recall_is_reported) ... ok
+test_negative_net_is_visible (test_meter.Measurement.test_negative_net_is_visible) ... ok
+test_offline_demo_without_dll (test_meter.Measurement.test_offline_demo_without_dll) ... ok
+test_recall_includes_line_numbers_and_repeat_cost (test_meter.Measurement.test_recall_includes_line_numbers_and_repeat_cost) ... ok
+test_refuses_secrets (test_meter.Measurement.test_refuses_secrets) ... ok
+test_token_count_validation (test_meter.Measurement.test_token_count_validation) ... ok
+test_zone_filter (test_meter.Measurement.test_zone_filter) ... ok
+test_actual (test_receipts.Test.test_actual) ... ok
+test_escaped (test_receipts.Test.test_escaped) ... ok
+test_exclude (test_receipts.Test.test_exclude) ... ok
+test_failed (test_receipts.Test.test_failed) ... ok
+test_hook (test_receipts.Test.test_hook) ... ok
+test_running (test_receipts.Test.test_running) ... ok
+test_startup (test_receipts.Test.test_startup) ... ok
+test_two (test_receipts.Test.test_two) ... ok
+test_untracked (test_receipts.Test.test_untracked) ... ok
+test_bench (test_savings.Savings.test_bench) ... ok
+test_cold_and_warm (test_savings.Savings.test_cold_and_warm) ... ok
+test_dashboard (test_savings.Savings.test_dashboard) ... ok
+test_isolation (test_savings.Savings.test_isolation) ... ok
+test_net (test_savings.Savings.test_net) ... ok
+test_no_fake_credit (test_savings.Savings.test_no_fake_credit) ... ok
+test_old_log (test_savings.Savings.test_old_log) ... ok
+test_unmatched (test_savings.Savings.test_unmatched) ... ok
+test_bad_digest (test_trim.Cases.test_bad_digest) ... ok
+test_bad_path (test_trim.Cases.test_bad_path) ... ok
+test_clean_checkout_progress_only (test_trim.Cases.test_clean_checkout_progress_only) ... ok
+test_errors_fallback (test_trim.Cases.test_errors_fallback) ... ok
+test_exit_and_stderr (test_trim.Cases.test_exit_and_stderr) ... ok
+test_expire (test_trim.Cases.test_expire) ... ok
+test_failed_checks (test_trim.Cases.test_failed_checks) ... ok
+test_hash_version (test_trim.Cases.test_hash_version) ... skipped 'Optional Tokrim is absent'
+test_ledger_and_restore (test_trim.Cases.test_ledger_and_restore) ... skipped 'Optional Tokrim is absent'
+test_list_partial (test_trim.Cases.test_list_partial) ... skipped 'Optional Tokrim is absent'
+test_no_stack (test_trim.Cases.test_no_stack) ... ok
+test_no_v2_double_attach (test_trim.Cases.test_no_v2_double_attach) ... ok
+test_private (test_trim.Cases.test_private) ... ok
+test_raw (test_trim.Cases.test_raw) ... ok
+test_restore_deleted_signal (test_trim.Cases.test_restore_deleted_signal) ... ok
+test_restore_with_controlled_formatter (test_trim.Cases.test_restore_with_controlled_formatter) ... ok
+test_shape (test_trim.Cases.test_shape) ... ok
+test_tap (test_trim.Cases.test_tap) ... skipped 'Optional Tokrim is absent'
+test_tokrim_used (test_trim.Cases.test_tokrim_used) ... skipped 'Optional Tokrim is absent'
+test_unverified_formatter_not_executed (test_trim.Cases.test_unverified_formatter_not_executed) ... ok
+test_attach (test_v4.TestV4.test_attach) ... ok
+test_calls (test_v4.TestV4.test_calls) ... skipped 'Optional Tree-sitter C# parser is absent'
+test_delta (test_v4.TestV4.test_delta) ... ok
+test_fixes (test_v4.TestV4.test_fixes) ... ok
+test_flags (test_v4.TestV4.test_flags) ... ok
+test_gate (test_v4.TestV4.test_gate) ... ok
+test_missing_csharp_parser (test_v4.TestV4.test_missing_csharp_parser) ... ok
+test_missing_structure_command (test_v4.TestV4.test_missing_structure_command) ... ok
+test_revision (test_v4.TestV4.test_revision) ... ok
+test_router (test_v4.TestV4.test_router) ... ok
+test_snapshot (test_v4.TestV4.test_snapshot) ... ok
+test_structure (test_v4.TestV4.test_structure) ... skipped 'Optional ast-grep is absent'
+test_unconfigured_test_job_is_rejected (test_v4.TestV4.test_unconfigured_test_job_is_rejected) ... ok
+test_watch_queue (test_v4.TestV4.test_watch_queue) ... ok
+
+----------------------------------------------------------------------
+Ran 105 tests in 4.306s
+
+OK (skipped=7)

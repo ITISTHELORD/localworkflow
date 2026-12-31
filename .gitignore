@@ -52,3 +52,9 @@ compact.marker
 end.marker
 preview-errors.txt
 portable/
+runtime/
+dist/
+licences/
+Welcome.html
+files.sha256
+LocalWorkflow.ico

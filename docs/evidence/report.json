@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "encoding": "o200k_base",
+  "rows": [
+    {
+      "label": "Python suite",
+      "kind": "suite",
+      "exit_code": 0,
+      "net": 1664,
+      "parts": {
+        "raw": {
+          "file": "01-raw.txt",
+          "tokens": 1890,
+          "sha256": "a9a2f5aee5fa96b13937c3e28f736400acd53627ff39d14d456c2104550d29fa",
+          "bytes": 7579
+        },
+        "result": {
+          "file": "01-result.txt",
+          "tokens": 205,
+          "sha256": "2f6b9da343ed85e90de29e6a701da17565d42d882fe3db1d355949ade83177bc",
+          "bytes": 853
+        },
+        "recall": {
+          "file": "01-recall.txt",
+          "tokens": 21,
+          "sha256": "b7b1a3ad64cd8ab88df043c3edbaec95079d4fa539290f7ddfdb9e76c0b6fbd9",
+          "bytes": 94
+        }
+      }
+    },
+    {
+      "label": "Rust library",
+      "kind": "suite",
+      "exit_code": 0,
+      "net": 0,
+      "parts": {
+        "raw": {
+          "file": "02-raw.txt",
+          "tokens": 92,
+          "sha256": "d6050da3007a5070e873102eb482d8456d49d3d5ab42e1aa6bab3982e1c54c77",
+          "bytes": 311
+        },
+        "result": {
+          "file": "02-result.txt",
+          "tokens": 92,
+          "sha256": "d6050da3007a5070e873102eb482d8456d49d3d5ab42e1aa6bab3982e1c54c77",
+          "bytes": 311
+        },
+        "recall": {
+          "file": null,
+          "tokens": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "label": "Rust tests",
+      "kind": "generated",
+      "exit_code": 0,
+      "net": 1282,
+      "parts": {
+        "raw": {
+          "file": "03-raw.txt",
+          "tokens": 1351,
+          "sha256": "347c556f97b5ef6541e0cce630fe6992a323226470e4d12ff39afa5384e1826b",
+          "bytes": 4423
+        },
+        "result": {
+          "file": "03-result.txt",
+          "tokens": 56,
+          "sha256": "3cf09955f14961635ada1187b288cb5869cab2d964014c2953fa8cb8065b4127",
+          "bytes": 189
+        },
+        "recall": {
+          "file": "03-recall.txt",
+          "tokens": 13,
+          "sha256": "99c2e86db7b2e600b658369a117dfe4c3836e7c26c084d8a438ce32db075534d",
+          "bytes": 40
+        }
+      }
+    },
+    {
+      "label": "Build",
+      "kind": "generated",
+      "exit_code": 0,
+      "net": 1014,
+      "parts": {
+        "raw": {
+          "file": "04-raw.txt",
+          "tokens": 1051,
+          "sha256": "b867a9b4f5cab150c519e133ab686dbd9613bd48c74ce6b1cdc56a3dd009cbdc",
+          "bytes": 2598
+        },
+        "result": {
+          "file": "04-result.txt",
+          "tokens": 37,
+          "sha256": "cae1305cf7d9a595e116406e1cbecdf95299113181b4c43ea4eb76ca20b533a0",
+          "bytes": 123
+        },
+        "recall": {
+          "file": null,
+          "tokens": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "label": "Python tests",
+      "kind": "generated",
+      "exit_code": 0,
+      "net": 752,
+      "parts": {
+        "raw": {
+          "file": "05-raw.txt",
+          "tokens": 793,
+          "sha256": "c8463ad2cc76a4169eb57947c130feb01d7aed99ab5d2d3a0cd932cc59ad3441",
+          "bytes": 2966
+        },
+        "result": {
+          "file": "05-result.txt",
+          "tokens": 41,
+          "sha256": "4284d7deef8c17c8a5f67c815ff4c00db197a982ef8549fb04b3a38edfc26ba1",
+          "bytes": 111
+        },
+        "recall": {
+          "file": null,
+          "tokens": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "label": "Failing tests",
+      "kind": "generated",
+      "exit_code": 1,
+      "net": 0,
+      "parts": {
+        "raw": {
+          "file": "06-raw.txt",
+          "tokens": 1351,
+          "sha256": "3e567a1cd137ab960a9003c6577686fccc1f60ed0a8db9ece62c4d5044135894",
+          "bytes": 4416
+        },
+        "result": {
+          "file": "06-result.txt",
+          "tokens": 1351,
+          "sha256": "3e567a1cd137ab960a9003c6577686fccc1f60ed0a8db9ece62c4d5044135894",
+          "bytes": 4416
+        },
+        "recall": {
+          "file": null,
+          "tokens": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "label": "Structured JSON",
+      "kind": "generated",
+      "exit_code": 0,
+      "net": 0,
+      "parts": {
+        "raw": {
+          "file": "07-raw.txt",
+          "tokens": 1444,
+          "sha256": "11f8805d882f68d8e25b35f7a9f267154a0d17212ed313db854c43f511eb0ebf",
+          "bytes": 4452
+        },
+        "result": {
+          "file": "07-result.txt",
+          "tokens": 1444,
+          "sha256": "11f8805d882f68d8e25b35f7a9f267154a0d17212ed313db854c43f511eb0ebf",
+          "bytes": 4452
+        },
+        "recall": {
+          "file": null,
+          "tokens": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "label": "Short result",
+      "kind": "generated",
+      "exit_code": 0,
+      "net": 0,
+      "parts": {
+        "raw": {
+          "file": "08-raw.txt",
+          "tokens": 3,
+          "sha256": "ec81435c97df2f5dda838b2d7a62c8e247c1d965107ce0e408ea603aea209cec",
+          "bytes": 12
+        },
+        "result": {
+          "file": "08-result.txt",
+          "tokens": 3,
+          "sha256": "ec81435c97df2f5dda838b2d7a62c8e247c1d965107ce0e408ea603aea209cec",
+          "bytes": 12
+        },
+        "recall": {
+          "file": null,
+          "tokens": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    }
+  ]
+}

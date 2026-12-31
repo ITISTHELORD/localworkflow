@@ -65,7 +65,9 @@ def validate(body,name,spec=None,cases=None):
             d=Path(tmp); file=d/name
             file.write_text(body,encoding='utf-8')
             if ext in ('.js','.mjs','.cjs'):
-                node=Path(os.environ['ProgramFiles'])/'nodejs/node.exe'
+                node=Path(os.environ.get('LW_NODE_EXE') or Path(os.environ['ProgramFiles'])/'nodejs/node.exe')
+                if not node.is_absolute() or node.name.lower()!='node.exe':
+                    raise ValueError('LW_NODE_EXE must identify an absolute node.exe path.')
                 tool([node,'--check',file],d);return 'Node syntax passed'
             if ext=='.cs':
                 home=Path(os.environ['ProgramFiles'])/'dotnet'

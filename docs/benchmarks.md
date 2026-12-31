@@ -30,6 +30,8 @@ Copy-Item -LiteralPath rust/target/release/lw5.dll -Destination activation/
 py -3.14 -I -B tools/benchmark.py --output inventory-samples.csv
 ~~~
 
-## Other verification
+## Verification for the original 5.0 release
 
 The standard Python suite passed 83 tests and skipped seven optional checks in a fresh checkout. With the optional tools installed, all 90 Python checks passed, along with six Rust and four Pester checks. These tests are separate from the benchmark.
+
+See the [5.1 measurements](tokens.md) for a separate experiment on terminal output and retrieval costs.

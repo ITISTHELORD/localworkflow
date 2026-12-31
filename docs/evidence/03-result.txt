@@ -1,0 +1,5 @@
+[120 passing or build progress lines hidden]
+running 120 tests
+warning: deprecated field in src/items.rs:42:8
+test result: ok. 120 passed; 0 failed
+[LW3 progress | recall f1854c60b2029355]

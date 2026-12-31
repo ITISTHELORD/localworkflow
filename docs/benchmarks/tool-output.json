@@ -1,0 +1,421 @@
+{
+  "raw": 1982,
+  "rounds": 9,
+  "samples": {
+    "5.0 clean": [
+      {
+        "compact_ms": 297.77,
+        "returned": 1890,
+        "requested": 0,
+        "combined": 1890,
+        "short_ms": 283.53,
+        "short": 92,
+        "net": 0
+      },
+      {
+        "compact_ms": 290.7,
+        "returned": 1890,
+        "requested": 0,
+        "combined": 1890,
+        "short_ms": 288.91,
+        "short": 92,
+        "net": 0
+      },
+      {
+        "compact_ms": 287.78,
+        "returned": 1890,
+        "requested": 0,
+        "combined": 1890,
+        "short_ms": 278.8,
+        "short": 92,
+        "net": 0
+      },
+      {
+        "compact_ms": 296.85,
+        "returned": 1890,
+        "requested": 0,
+        "combined": 1890,
+        "short_ms": 294.73,
+        "short": 92,
+        "net": 0
+      },
+      {
+        "compact_ms": 293.05,
+        "returned": 1890,
+        "requested": 0,
+        "combined": 1890,
+        "short_ms": 286.1,
+        "short": 92,
+        "net": 0
+      },
+      {
+        "compact_ms": 300.96,
+        "returned": 1890,
+        "requested": 0,
+        "combined": 1890,
+        "short_ms": 296.83,
+        "short": 92,
+        "net": 0
+      },
+      {
+        "compact_ms": 296.25,
+        "returned": 1890,
+        "requested": 0,
+        "combined": 1890,
+        "short_ms": 290.68,
+        "short": 92,
+        "net": 0
+      },
+      {
+        "compact_ms": 294.76,
+        "returned": 1890,
+        "requested": 0,
+        "combined": 1890,
+        "short_ms": 287.05,
+        "short": 92,
+        "net": 0
+      },
+      {
+        "compact_ms": 311.01,
+        "returned": 1890,
+        "requested": 0,
+        "combined": 1890,
+        "short_ms": 296.6,
+        "short": 92,
+        "net": 0
+      }
+    ],
+    "5.1 built-in": [
+      {
+        "compact_ms": 293.78,
+        "returned": 208,
+        "requested": 21,
+        "combined": 229,
+        "short_ms": 290.43,
+        "short": 92,
+        "net": 1661
+      },
+      {
+        "compact_ms": 297.51,
+        "returned": 207,
+        "requested": 21,
+        "combined": 228,
+        "short_ms": 293.02,
+        "short": 92,
+        "net": 1662
+      },
+      {
+        "compact_ms": 295.25,
+        "returned": 205,
+        "requested": 21,
+        "combined": 226,
+        "short_ms": 285.88,
+        "short": 92,
+        "net": 1664
+      },
+      {
+        "compact_ms": 306.52,
+        "returned": 206,
+        "requested": 21,
+        "combined": 227,
+        "short_ms": 293.38,
+        "short": 92,
+        "net": 1663
+      },
+      {
+        "compact_ms": 299.04,
+        "returned": 206,
+        "requested": 21,
+        "combined": 227,
+        "short_ms": 292.46,
+        "short": 92,
+        "net": 1663
+      },
+      {
+        "compact_ms": 306.8,
+        "returned": 206,
+        "requested": 21,
+        "combined": 227,
+        "short_ms": 288.54,
+        "short": 92,
+        "net": 1663
+      },
+      {
+        "compact_ms": 316.8,
+        "returned": 204,
+        "requested": 21,
+        "combined": 225,
+        "short_ms": 284.4,
+        "short": 92,
+        "net": 1665
+      },
+      {
+        "compact_ms": 303.86,
+        "returned": 203,
+        "requested": 21,
+        "combined": 224,
+        "short_ms": 298.39,
+        "short": 92,
+        "net": 1666
+      },
+      {
+        "compact_ms": 302.67,
+        "returned": 209,
+        "requested": 21,
+        "combined": 230,
+        "short_ms": 290.8,
+        "short": 92,
+        "net": 1660
+      }
+    ],
+    "5.1 measured": [
+      {
+        "compact_ms": 464.29,
+        "returned": 206,
+        "requested": 21,
+        "combined": 227,
+        "short_ms": 484.89,
+        "short": 92,
+        "net": 1663
+      },
+      {
+        "compact_ms": 437.17,
+        "returned": 209,
+        "requested": 21,
+        "combined": 230,
+        "short_ms": 442.4,
+        "short": 92,
+        "net": 1660
+      },
+      {
+        "compact_ms": 438.35,
+        "returned": 206,
+        "requested": 21,
+        "combined": 227,
+        "short_ms": 433.13,
+        "short": 92,
+        "net": 1663
+      },
+      {
+        "compact_ms": 439.78,
+        "returned": 205,
+        "requested": 21,
+        "combined": 226,
+        "short_ms": 424.64,
+        "short": 92,
+        "net": 1664
+      },
+      {
+        "compact_ms": 431.39,
+        "returned": 206,
+        "requested": 21,
+        "combined": 227,
+        "short_ms": 445.15,
+        "short": 92,
+        "net": 1663
+      },
+      {
+        "compact_ms": 413.4,
+        "returned": 207,
+        "requested": 21,
+        "combined": 228,
+        "short_ms": 437.27,
+        "short": 92,
+        "net": 1662
+      },
+      {
+        "compact_ms": 425.81,
+        "returned": 207,
+        "requested": 21,
+        "combined": 228,
+        "short_ms": 415.69,
+        "short": 92,
+        "net": 1662
+      },
+      {
+        "compact_ms": 449.85,
+        "returned": 207,
+        "requested": 21,
+        "combined": 228,
+        "short_ms": 413.45,
+        "short": 92,
+        "net": 1662
+      },
+      {
+        "compact_ms": 446.93,
+        "returned": 206,
+        "requested": 21,
+        "combined": 227,
+        "short_ms": 414.16,
+        "short": 92,
+        "net": 1663
+      }
+    ],
+    "5.0 Tokrim": [
+      {
+        "compact_ms": 359.2,
+        "returned": 1046,
+        "requested": 21,
+        "combined": 1067,
+        "short_ms": 296.49,
+        "short": 92,
+        "net": 823
+      },
+      {
+        "compact_ms": 346.96,
+        "returned": 1047,
+        "requested": 21,
+        "combined": 1068,
+        "short_ms": 296.98,
+        "short": 92,
+        "net": 822
+      },
+      {
+        "compact_ms": 344.23,
+        "returned": 1044,
+        "requested": 21,
+        "combined": 1065,
+        "short_ms": 291.64,
+        "short": 92,
+        "net": 825
+      },
+      {
+        "compact_ms": 354.06,
+        "returned": 1046,
+        "requested": 21,
+        "combined": 1067,
+        "short_ms": 293.09,
+        "short": 92,
+        "net": 823
+      },
+      {
+        "compact_ms": 362.01,
+        "returned": 1047,
+        "requested": 21,
+        "combined": 1068,
+        "short_ms": 311.99,
+        "short": 92,
+        "net": 822
+      },
+      {
+        "compact_ms": 349.48,
+        "returned": 1044,
+        "requested": 21,
+        "combined": 1065,
+        "short_ms": 293.73,
+        "short": 92,
+        "net": 825
+      },
+      {
+        "compact_ms": 346.31,
+        "returned": 1043,
+        "requested": 21,
+        "combined": 1064,
+        "short_ms": 289.78,
+        "short": 92,
+        "net": 826
+      },
+      {
+        "compact_ms": 336.2,
+        "returned": 1044,
+        "requested": 21,
+        "combined": 1065,
+        "short_ms": 296.41,
+        "short": 92,
+        "net": 825
+      },
+      {
+        "compact_ms": 343.95,
+        "returned": 1043,
+        "requested": 21,
+        "combined": 1064,
+        "short_ms": 295.43,
+        "short": 92,
+        "net": 826
+      }
+    ],
+    "5.1 Tokrim": [
+      {
+        "compact_ms": 343.93,
+        "returned": 208,
+        "requested": 21,
+        "combined": 229,
+        "short_ms": 299.33,
+        "short": 92,
+        "net": 1661
+      },
+      {
+        "compact_ms": 344.28,
+        "returned": 206,
+        "requested": 21,
+        "combined": 227,
+        "short_ms": 293.19,
+        "short": 92,
+        "net": 1663
+      },
+      {
+        "compact_ms": 353.23,
+        "returned": 204,
+        "requested": 21,
+        "combined": 225,
+        "short_ms": 290.4,
+        "short": 92,
+        "net": 1665
+      },
+      {
+        "compact_ms": 370.4,
+        "returned": 207,
+        "requested": 21,
+        "combined": 228,
+        "short_ms": 297.39,
+        "short": 92,
+        "net": 1662
+      },
+      {
+        "compact_ms": 349.47,
+        "returned": 206,
+        "requested": 21,
+        "combined": 227,
+        "short_ms": 290.52,
+        "short": 92,
+        "net": 1663
+      },
+      {
+        "compact_ms": 352.69,
+        "returned": 208,
+        "requested": 21,
+        "combined": 229,
+        "short_ms": 293.6,
+        "short": 92,
+        "net": 1661
+      },
+      {
+        "compact_ms": 361.19,
+        "returned": 204,
+        "requested": 21,
+        "combined": 225,
+        "short_ms": 288.26,
+        "short": 92,
+        "net": 1665
+      },
+      {
+        "compact_ms": 349.69,
+        "returned": 209,
+        "requested": 21,
+        "combined": 230,
+        "short_ms": 292.5,
+        "short": 92,
+        "net": 1660
+      },
+      {
+        "compact_ms": 357.04,
+        "returned": 204,
+        "requested": 21,
+        "combined": 225,
+        "short_ms": 296.13,
+        "short": 92,
+        "net": 1665
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+[98 passing or build progress lines hidden]
+test_hash_version (test_trim.Cases.test_hash_version) ... skipped 'Optional Tokrim is absent'
+test_ledger_and_restore (test_trim.Cases.test_ledger_and_restore) ... skipped 'Optional Tokrim is absent'
+test_list_partial (test_trim.Cases.test_list_partial) ... skipped 'Optional Tokrim is absent'
+test_tap (test_trim.Cases.test_tap) ... skipped 'Optional Tokrim is absent'
+test_tokrim_used (test_trim.Cases.test_tokrim_used) ... skipped 'Optional Tokrim is absent'
+test_calls (test_v4.TestV4.test_calls) ... skipped 'Optional Tree-sitter C# parser is absent'
+test_structure (test_v4.TestV4.test_structure) ... skipped 'Optional ast-grep is absent'
+
+----------------------------------------------------------------------
+Ran 105 tests in 4.306s
+
+OK (skipped=7)
+[LW3 progress | recall 8dec09321db5ba82]

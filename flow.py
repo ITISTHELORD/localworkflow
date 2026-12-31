@@ -12,7 +12,11 @@ def parser():
     for op,desc in v4.COMMANDS.items():sub.add_parser(op,help=desc)
     for op,desc in [('run','Run a non-interactive check with Tokrim'),('compact','Trim a log, list or diff'),('recall','Look up the original by ID'),('savings','Show local output savings')]:
         sub.add_parser(op,help=desc)
-    for s in ('list','refresh','dashboard','usage','status'):sub.add_parser(s)
+    sub.add_parser('tokens',help='Count ordinary text locally with the Rust tokenizer')
+    sub.add_parser('demo',help='Run an offline demonstration using generated logs')
+    sub.add_parser('codex',help='Show project guidance or test the integration offline')
+    sub.add_parser('usage',help='Show local usage or use usage --current-chat for a one-time saved counter')
+    for s in ('list','refresh','dashboard','status'):sub.add_parser(s)
     for s in ('start','auto','find','read','review','docs','ask','draft','repair','check','log','build','verify','symbol','refs','context','outline'):
         details={'symbol':'Serena C# declaration and body','refs':'Serena references in selected C# files','outline':'Headroom C# method preview','context':'Context Mode ranked source lines'}
         a=sub.add_parser(s,**({'help':details[s]} if s in details else {}))
@@ -210,6 +214,17 @@ def execute(c,key,spec,a,res):
     return head(f"Qwen {kind} | advisory | {f['path'] if f else key}\n"+answer,890)+(('\n'+str(dest)) if len(answer)>790 else '')
 
 def main(argv):
+    if argv and argv[0]=='usage' and len(argv)>1:
+        return usage.current_cli(argv[1:])
+    if argv and argv[0]=='codex':
+        import codex_guide
+        return codex_guide.cli(argv[1:])
+    if argv and argv[0]=='tokens':
+        import meter
+        return meter.cli(argv[1:])
+    if argv and argv[0]=='demo':
+        import demo
+        return demo.cli(argv[1:])
     import v4
     if argv and argv[0] in v4.COMMANDS:
         c=cat.db()
@@ -239,12 +254,14 @@ def command(c,a):
         info=available()
         import trim
         try:trim.checked_exe();health='Tokrim 1.27.0 verified'
-        except OSError:health='Tokrim unavailable, raw fallback'
+        except OSError:health='Unverified formatter, raw fallback' if trim.EXE.exists() or trim.EXE.is_symlink() else 'Built-in log compaction'
         import lenses
         try:device=choose(info).upper()
         except RuntimeError as err:device='Qwen paused. '+str(err)
         import native5
-        print('LocalWorkflow 5 |',native5.health(),'|',health,'|',device,info)
+        import meter
+        print('LocalWorkflow 5.1 |',native5.health(),'|',health,'|',device,info)
+        print('Tool token measurement:', 'enabled' if meter.enabled() else 'on request', '| Codex usage import:', 'on' if CFG.get('codex_usage') else 'off')
         print(v4.tools_status())
         print(lenses.status())
         print(*list(c.execute('select count(distinct project),count(*) from files').fetchone()),'projects / sources')

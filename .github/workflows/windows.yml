@@ -1,0 +1,73 @@
+name: Windows checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Python fallback, Rust and offline setup
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Test clean checkout
+        run: |
+          $env:LW_NODE_EXE=(Get-Command node.exe).Source
+          "LW_NODE_EXE=$env:LW_NODE_EXE" >> $env:GITHUB_ENV
+          python -I -B -X utf8 -m unittest discover -v
+          if ($LASTEXITCODE) { exit 1 }
+          python -I -B flow.py codex --check
+      - name: Build and test Rust
+        run: |
+          $env:CARGO_ENCODED_RUSTFLAGS=@("--remap-path-prefix=$env:USERPROFILE=/developer","--remap-path-prefix=$env:GITHUB_WORKSPACE=/localworkflow") -join [char]31
+          if ($env:CARGO_HOME) { $env:CARGO_ENCODED_RUSTFLAGS += [string][char]31 + "--remap-path-prefix=$env:CARGO_HOME=/cargo" }
+          cargo fetch --locked --target x86_64-pc-windows-msvc --manifest-path rust/Cargo.toml
+          if ($LASTEXITCODE) { exit 1 }
+          cargo test --release --locked --offline --manifest-path rust/Cargo.toml
+          if ($LASTEXITCODE) { exit 1 }
+          cargo build --release --locked --offline --manifest-path rust/Cargo.toml
+          if ($LASTEXITCODE) { exit 1 }
+          Copy-Item rust/target/release/lw5.dll,rust/target/release/LocalWorkflowMonitor.exe -Destination activation
+          $sysroot = rustc --print sysroot
+          if (!(Test-Path -LiteralPath (Join-Path $sysroot 'share/doc/rust/COPYRIGHT-library.html'))) {
+            rustup component add rust-docs
+            if ($LASTEXITCODE) { exit 1 }
+          }
+      - name: Check native behaviour and recorded examples
+        run: |
+          python -I -B -X utf8 -m unittest discover -v
+          if ($LASTEXITCODE) { exit 1 }
+          python -I -B tools/evidence.py
+          if ($LASTEXITCODE) { exit 1 }
+          python -I -B tools/render_demo.py --check
+          if ($LASTEXITCODE) { exit 1 }
+          node tools/check_demo.cjs
+      - name: Build and test the installer without publishing
+        run: |
+          python -I -B tools/windows/package.py --out dist --cache "$env:RUNNER_TEMP" --download-runtime
+          if ($LASTEXITCODE) { exit 1 }
+          $setup=@(Get-ChildItem dist -Filter '*.exe' -File)
+          if ($setup.Count -ne 1) { throw 'Expected one setup executable' }
+          python -I -B -X utf8 tools/windows/verify_install.py $setup[0].FullName
